@@ -25,9 +25,10 @@ int construct_equilateral_triangle(
     EquilateralTriangle *result
 );
 
+
 //Checks whether a triangle has equal sides.
 //param triangle: Triangle to validate.
-//return: 1 if equilateral, 0 otherwise.
+//:return: 1 if equilateral, 0 otherwise.
 int is_equilateral(EquilateralTriangle triangle);
 
 #endif
