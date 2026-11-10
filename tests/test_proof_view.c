@@ -285,6 +285,60 @@ static void test_advance_time_null(void) {
     proof_view_advance_time(NULL, 2.0f);
 }
 
+
+static void test_advance_time_zero(void) {
+    ProofView view = create_test_view();
+
+    proof_view_toggle_play(&view);
+    proof_view_advance_time(&view, 0.0f);
+
+    assert(view.current_step == 0);
+    assert(view.elapsed_time == 0.0f);
+}
+
+static void test_advance_time_negative(void) {
+    ProofView view = create_test_view();
+
+    proof_view_toggle_play(&view);
+    proof_view_advance_time(&view, -1.0f);
+
+    assert(view.current_step == 0);
+    assert(view.elapsed_time == 0.0f);
+}
+
+static void test_advance_time_nan(void) {
+    ProofView view = create_test_view();
+
+    proof_view_toggle_play(&view);
+    proof_view_advance_time(&view, NAN);
+
+    assert(view.current_step == 0);
+    assert(view.elapsed_time == 0.0f);
+}
+
+static void test_advance_time_infinity(void) {
+    ProofView view = create_test_view();
+
+    proof_view_toggle_play(&view);
+    proof_view_advance_time(&view, INFINITY);
+
+    assert(view.current_step == 0);
+    assert(view.elapsed_time == 0.0f);
+}
+
+static void test_advance_time_at_final_step(void) {
+    ProofView view = create_test_view();
+
+    view.current_step = 4;
+    view.is_playing = 1;
+
+    proof_view_advance_time(&view, 2.0f);
+
+    assert(view.current_step == 4);
+    assert(view.is_playing == 0);
+}
+
+
 // RUN ALL TESTS
 
 void run_proof_view_tests(void) {
@@ -317,6 +371,12 @@ void run_proof_view_tests(void) {
     test_advance_time_multiple_steps();
     test_advance_time_stops_at_last_step();
     test_advance_time_null();
+
+    test_advance_time_zero();
+    test_advance_time_negative();
+    test_advance_time_nan();
+    test_advance_time_infinity();
+    test_advance_time_at_final_step();
 
     printf("All proof view tests passed!\n");
 }
