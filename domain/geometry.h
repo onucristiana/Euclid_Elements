@@ -32,4 +32,27 @@ typedef struct {
 int circle_is_valid(Circle c);
 
 
+typedef enum {
+    CIRCLE_INTERSECTION_INVALID = -1,
+    CIRCLE_INTERSECTION_NONE = 0,
+    CIRCLE_INTERSECTION_TANGENT = 1,
+    CIRCLE_INTERSECTION_TWO = 2,
+    CIRCLE_INTERSECTION_COINCIDENT = 3
+} CircleIntersectionType;
+
+
+
+typedef struct {
+    CircleIntersectionType type;
+    Point p1;
+    Point p2;
+} CircleIntersection;
+
+//Computes the intersection of two circles.
+//param c1 First circle.
+//param c2 Second circle.
+//return Intersection type and points, if they exist.
+CircleIntersection circle_intersection(Circle c1, Circle c2);
+
+
 #endif
